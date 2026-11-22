@@ -215,6 +215,7 @@
     .fields .wide { grid-column: 1 / -1; }
     .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 20px; }
     .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    [hidden] { display: none !important; }
     .field label, .label { color: var(--body); font-size: 14px; font-weight: 600; }
     .opt { color: var(--faint); font-weight: 400; }
     input[type="text"], input[type="number"], input[type="date"], input[type="tel"], select, textarea {

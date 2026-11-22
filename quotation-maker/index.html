@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Quotation Maker – Estimate &amp; Quote Generator (PDF)</title>
+  <meta name="description" content="Free quotation maker and estimate maker: add your business, the client, line items, discount and GST/VAT, and print a clean quotation format or save it as a PDF.">
+  <link rel="canonical" href="https://oguzhanbilgi.github.io/obappstudio-legal/quotation-maker/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Quotation Maker – Estimate &amp; Quote Generator (PDF)">
+  <meta property="og:description" content="Make a quotation or estimate with line items, discount and tax, then print it or save it as a PDF. Free, no sign-up, runs in your browser.">
+  <meta property="og:url" content="https://oguzhanbilgi.github.io/obappstudio-legal/quotation-maker/">
+  <meta property="og:site_name" content="ObAppStudio">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://oguzhanbilgi.github.io/obappstudio-legal/quotation-maker/#app",
+        "name": "Free Quotation Maker",
+        "url": "https://oguzhanbilgi.github.io/obappstudio-legal/quotation-maker/",
+        "description": "A free quotation and estimate maker. Add your business details, the client, line items, a discount and one tax rate, then print the quotation or save it as a PDF. Everything runs in the browser.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ObAppStudio",
+          "email": "oguzhanbilgidev@gmail.com",
+          "url": "https://oguzhanbilgi.github.io/obappstudio-legal/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://oguzhanbilgi.github.io/obappstudio-legal/quotation-maker/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this quotation maker free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. There is no charge, no sign-up and no watermark. You fill in the form, check the preview and print the quotation or save it as a PDF. The page runs in your browser: it does not upload or save what you type, sets no cookies and has no trackers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a quotation and an estimate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A quotation usually gives a fixed price for clearly described work or goods, for a set period. An estimate is an informed guess at the likely cost when the final amount may change, for example after you see the site or know the exact quantities. Many businesses use the words loosely, so say clearly on the document whether the price is fixed and what could change it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a quotation and an invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A quotation comes before the sale: it is an offer that tells the client what you will supply and at what price, and the client can accept it or not. An invoice comes after the work or the delivery and asks for payment. In many countries invoices must show specific details, such as a tax registration number. This page makes quotations and estimates, not invoices."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should a quotation include?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your business name and contact details, the client's name, a quotation number and date, how long the price stands, a clear description of each item or task with quantity and unit price, any discount, the tax and the total, and your payment and delivery terms. A line for the client to sign and date if they accept is also useful."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are the discount and the tax calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each line is quantity times unit price, rounded to the cent. The lines are added up to the subtotal. The discount percentage is taken off the subtotal, and the tax percentage is then charged on the amount after the discount. The total is the amount after the discount plus the tax."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add GST, VAT or sales tax?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Type the name of the tax, such as GST, VAT or sales tax, and its rate, and the page adds one tax line to the quotation. It does not know or check tax rates or rules, so confirm the right rate, and whether you need to be registered to charge it, with your accountant or tax office."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070a12;
+      --surface: #111827;
+      --surface-2: #0b1120;
+      --border: #1e293b;
+      --input-bg: #0b1120;
+      --input-border: #334155;
+      --heading: #ffffff;
+      --text: #f8fafc;
+      --body: #cbd5e1;
+      --muted: #94a3b8;
+      --faint: #7c8aa0;
+      --accent: #a5b4fc;
+      --accent-strong: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.13);
+      --accent-line: rgba(99, 102, 241, 0.42);
+      --err: #fca5a5;
+      --btn-bg: #ffffff;
+      --btn-text: #0f172a;
+      --paper-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-2: #f1f5f9;
+        --border: #e2e8f0;
+        --input-bg: #ffffff;
+        --input-border: #cbd5e1;
+        --heading: #0f172a;
+        --text: #0f172a;
+        --body: #334155;
+        --muted: #475569;
+        --faint: #64748b;
+        --accent: #4338ca;
+        --accent-strong: #4f46e5;
+        --accent-soft: rgba(99, 102, 241, 0.08);
+        --accent-line: rgba(79, 70, 229, 0.35);
+        --err: #b91c1c;
+        --btn-bg: #0f172a;
+        --btn-text: #ffffff;
+        --paper-shadow: 0 6px 28px rgba(15, 23, 42, 0.12);
+        color-scheme: light;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 16px; padding-bottom: 16px; margin-bottom: 32px; border-bottom: 1px solid var(--border);
+    }
+    .brand { color: var(--text); font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; }
+    .navlinks a { color: var(--muted); text-decoration: none; }
+    .navlinks a:hover { color: var(--text); }
+
+    .hero { margin: 8px 0 28px; text-align: center; }
+    .pill {
+      display: inline-block; margin: 0 0 12px; padding: 4px 12px;
+      border: 1px solid var(--accent-line); border-radius: 999px; background: var(--accent-soft);
+      color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 10px; color: var(--heading); font-size: clamp(28px, 5vw, 40px);
+      font-weight: 800; line-height: 1.2; letter-spacing: -0.02em;
+    }
+    .lead { max-width: 680px; margin: 0 auto 8px; color: var(--muted); font-size: 17px; }
+    h2 {
+      margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+      color: var(--heading); font-size: 22px; line-height: 1.3;
+    }
+    h3 { margin: 22px 0 8px; color: var(--heading); font-size: 16.5px; line-height: 1.4; }
+    p, li { color: var(--body); font-size: 15.5px; }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+
+    .card {
+      margin-bottom: 24px; padding: 28px; border: 1px solid var(--border);
+      border-radius: 16px; background: var(--surface);
+    }
+    .notice {
+      display: grid; gap: 4px; margin: 0 0 24px; padding: 14px 18px;
+      border: 1px solid var(--accent-line); border-radius: 12px; background: var(--accent-soft);
+    }
+    .notice p { margin: 0; font-size: 14.5px; }
+
+    /* Form */
+    fieldset {
+      margin: 0 0 20px; padding: 20px; min-width: 0;
+      border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2);
+    }
+    legend { padding: 0 8px; color: var(--heading); font-size: 15px; font-weight: 800; }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 16px; }
+    .fields .wide { grid-column: 1 / -1; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 20px; }
+    .stack { display: grid; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .field label, .label { color: var(--body); font-size: 14px; font-weight: 600; }
+    .opt { color: var(--faint); font-weight: 400; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+      width: 100%; min-width: 0; min-height: 42px; padding: 9px 11px;
+      border: 1px solid var(--input-border); border-radius: 10px; background: var(--input-bg);
+      color: var(--text); font: inherit; font-size: 15px;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    [aria-invalid="true"] { border-color: var(--err) !important; }
+    .hint { margin: 0; color: var(--faint); font-size: 13px; }
+    .err { margin: 0; color: var(--err); font-size: 13px; font-weight: 600; }
+    .err:empty { display: none; }
+    .check-row { display: flex; align-items: flex-start; gap: 10px; color: var(--body); font-size: 14.5px; }
+    .check-row input { width: 18px; height: 18px; margin: 3px 0 0; flex-shrink: 0; accent-color: var(--accent-strong); }
+
+    /* Line items in the form */
+    .items { display: grid; gap: 12px; margin: 0 0 14px; }
+    .item-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) 84px 130px 120px auto; gap: 10px; align-items: end;
+      padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+    }
+    .item-row .field label { font-size: 12.5px; }
+    .item-row output { display: block; min-height: 42px; padding: 9px 0; color: var(--text); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn-remove {
+      min-height: 42px; padding: 8px 12px; border: 1px solid var(--input-border); border-radius: 10px;
+      background: transparent; color: var(--body); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn-remove:hover { border-color: var(--err); color: var(--err); }
+    .form-total { margin: 14px 0 0; color: var(--body); font-size: 15px; }
+    .form-total strong { font-size: 17px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 4px 0 8px; }
+    .btn {
+      display: inline-block; padding: 12px 20px; border: 1px solid transparent; border-radius: 12px;
+      background: var(--btn-bg); color: var(--btn-text); font: inherit; font-size: 15px; font-weight: 800;
+      text-align: center; text-decoration: none; cursor: pointer;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn.secondary { background: transparent; border-color: var(--input-border); color: var(--body); }
+    .btn.primary { background: var(--accent-strong); color: #ffffff; }
+
+    /* Preview "paper" */
+    .preview-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 8px 0 14px; }
+    .preview-head h2 { margin: 0; padding: 0; border: 0; }
+    .paper-wrap { overflow-x: auto; margin-bottom: 12px; }
+    #doc {
+      max-width: 210mm; margin: 0 auto; padding: 0.6in 0.6in;
+      background: #ffffff; color: #0f172a; border-radius: 4px; box-shadow: var(--paper-shadow);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.5;
+    }
+    #doc * { color: inherit; }
+    #doc p { color: #1e293b; font-size: 1em; margin: 0; }
+    .q-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 2px solid #3730a3; }
+    .q-biz-name { font-size: 1.35em; font-weight: 800; line-height: 1.25; }
+    .q-biz { font-size: 0.92em; color: #334155 !important; line-height: 1.55; }
+    .q-title { font-size: 1.9em; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3730a3 !important; line-height: 1.1; text-align: right; margin-bottom: 6px; }
+    .q-meta { border-collapse: collapse; font-size: 0.92em; margin-left: auto; }
+    .q-meta th { padding: 1px 12px 1px 0; color: #475569 !important; font-weight: 700; text-align: left; }
+    .q-meta td { padding: 1px 0; text-align: right; }
+    .q-label { margin-bottom: 3px; font-size: 0.78em; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4f46e5 !important; }
+    .q-client { margin-bottom: 18px; }
+    .q-client-name { font-size: 1.1em; font-weight: 700; }
+    .q-items { width: 100%; border-collapse: collapse; font-size: 0.95em; margin-bottom: 14px; table-layout: auto; }
+    .q-items th { padding: 7px 8px; background: #eef2ff; color: #312e81 !important; font-size: 0.85em; font-weight: 800; letter-spacing: 0.03em; text-align: left; border-bottom: 1.5px solid #3730a3; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .q-items td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .q-items .num { text-align: right; white-space: nowrap; }
+    .q-items .idx { width: 2.2em; color: #64748b !important; }
+    .q-items tr { break-inside: avoid; page-break-inside: avoid; }
+    .q-totals { display: flex; justify-content: flex-end; margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+    .q-totals table { border-collapse: collapse; min-width: 260px; font-size: 0.97em; }
+    .q-totals th { padding: 4px 16px 4px 0; text-align: left; font-weight: 600; color: #334155 !important; }
+    .q-totals td { padding: 4px 0; text-align: right; white-space: nowrap; }
+    .q-totals .grand th, .q-totals .grand td { padding-top: 8px; border-top: 2px solid #0f172a; font-size: 1.15em; font-weight: 800; color: #0f172a !important; }
+    .q-words { margin: 0 0 16px !important; font-size: 0.92em !important; }
+    .q-notes { margin-bottom: 18px; break-inside: avoid; page-break-inside: avoid; }
+    .q-notes p { font-size: 0.93em !important; }
+    .q-sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 26px; break-inside: avoid; page-break-inside: avoid; }
+    .q-sig-line { height: 44px; border-bottom: 1.5px solid #0f172a; }
+    .q-sig-label { margin-top: 3px; font-size: 0.78em; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #475569 !important; }
+    .q-sig-meta { margin-top: 4px; font-size: 0.88em; color: #334155 !important; }
+    .blank { display: inline-block; min-width: 9em; border-bottom: 1px solid #64748b; }
+    .blank.short { min-width: 5em; }
+    .q-muted { color: #94a3b8 !important; }
+    .q-credit { margin-top: 22px; color: #94a3b8 !important; font-size: 0.72em; text-align: center; }
+
+    /* App promotion */
+    .app-promo { border-color: var(--accent-line); }
+    .app-promo .features { margin: 0 0 18px; padding: 0; list-style: none; }
+    .app-promo .features li { position: relative; padding-left: 20px; }
+    .app-promo .features li::before {
+      content: ""; position: absolute; top: 0.62em; left: 2px; width: 8px; height: 8px;
+      border-radius: 2px; background: var(--accent-strong);
+    }
+    .sub-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px; font-size: 13px; }
+    .sub-links a { color: var(--muted); }
+    .small { color: var(--faint); font-size: 13px; }
+
+    .faq h3 { margin-top: 20px; }
+    .site-footer {
+      margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border);
+      color: var(--faint); font-size: 13px; text-align: center;
+    }
+    .site-footer p { color: var(--faint); font-size: 13px; }
+    .site-footer a { color: var(--muted); }
+
+    @media (max-width: 700px) {
+      .item-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.3fr); }
+      .item-row .f-desc { grid-column: 1 / -1; }
+      .item-row .btn-remove { grid-column: 1 / -1; justify-self: start; }
+    }
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      fieldset { padding: 16px 14px; }
+      #doc { padding: 20px 14px; font-size: 12.5px; }
+      .q-title { text-align: left; }
+      .q-meta { margin-left: 0; }
+      .q-items th, .q-items td { padding: 6px 4px; }
+      .q-items .idx { display: none; }
+      .q-items { font-size: 0.9em; }
+      .q-items td.num { white-space: normal; overflow-wrap: anywhere; }
+      .q-totals table { min-width: 0; width: 100%; }
+      .q-sigs { grid-template-columns: 1fr; }
+      .actions .btn { flex: 1 1 100%; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      :root { color-scheme: light; }
+      html, body { background: #ffffff !important; }
+      body { padding: 0; }
+      .no-print { display: none !important; }
+      .container { max-width: none; }
+      .paper-wrap { overflow: visible; margin: 0; }
+      #doc { max-width: none; padding: 0; box-shadow: none; border-radius: 0; font-size: 10pt; line-height: 1.4; }
+      .q-title { text-align: right; }
+      .q-meta { margin-left: auto; }
+      .q-items .idx { display: table-cell; }
+      .q-sigs { grid-template-columns: 1fr 1fr; }
+      .q-items thead { display: table-header-group; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar no-print" aria-label="Site">
+      <a class="brand" href="../index.html">ObAppStudio</a>
+      <div class="navlinks">
+        <a href="../index.html">Apps</a>
+        <a href="../tools/">Free tools</a>
+        <a href="../veloquote.html">VeloQuote app</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <main>
+      <header class="hero no-print">
+        <p class="pill">Free tool · No sign-up</p>
+        <h1>Free Quotation Maker</h1>
+        <p class="lead">Make a clean quotation or estimate in your browser: add your business, the client, the line items, a discount and tax, then print it or save it as a PDF to send to your client.</p>
+      </header>
+
+      <div class="notice no-print" role="note">
+        <p><strong>Everything stays in your browser.</strong> This page sends nothing anywhere, sets no cookies, has no trackers and does not save what you type.</p>
+        <p>This is a template. You are responsible for the prices, tax rates and terms you enter. Check which taxes apply to your work with your accountant or tax office.</p>
+      </div>
+
+      <section class="no-print" aria-labelledby="form-heading">
+        <h2 id="form-heading">1. Fill in the details</h2>
+        <noscript><p><strong>The quotation maker needs JavaScript to build the preview.</strong> With JavaScript turned off you can still print the blank template below and fill it in by hand.</p></noscript>
+
+        <form id="q-form" novalidate>
+          <div class="two-col">
+            <fieldset>
+              <legend>Your business</legend>
+              <div class="stack">
+                <div class="field"><label for="bizName">Business name</label><input type="text" id="bizName" name="bizName" autocomplete="organization"></div>
+                <div class="field"><label for="bizPhone">Phone <span class="opt">(optional)</span></label><input type="tel" id="bizPhone" name="bizPhone" autocomplete="off"></div>
+                <div class="field"><label for="bizEmail">Email <span class="opt">(optional)</span></label><input type="email" id="bizEmail" name="bizEmail" autocomplete="off"></div>
+                <div class="field"><label for="bizAddress">Address <span class="opt">(optional)</span></label><textarea id="bizAddress" name="bizAddress" rows="2" autocomplete="off"></textarea></div>
+                <div class="field"><label for="bizTaxId">Tax registration no. <span class="opt">(optional)</span></label><input type="text" id="bizTaxId" name="bizTaxId" autocomplete="off" spellcheck="false" placeholder="e.g. GSTIN or VAT number"></div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Client and quote</legend>
+              <div class="stack">
+                <div class="field"><label for="clientName">Client name</label><input type="text" id="clientName" name="clientName" autocomplete="off"></div>
+                <div class="field"><label for="clientDetails">Client address or contact <span class="opt">(optional)</span></label><textarea id="clientDetails" name="clientDetails" rows="2" autocomplete="off"></textarea></div>
+                <div class="field">
+                  <label for="docType">Document title</label>
+                  <select id="docType" name="docType">
+                    <option value="Quotation" selected>Quotation</option>
+                    <option value="Estimate">Estimate</option>
+                    <option value="Price Quote">Price quote</option>
+                  </select>
+                </div>
+                <div class="field"><label for="quoteNo" id="quoteNo-label">Quotation number</label><input type="text" id="quoteNo" name="quoteNo" autocomplete="off" value="Q-001"></div>
+                <div class="fields">
+                  <div class="field"><label for="quoteDate">Date</label><input type="date" id="quoteDate" name="quoteDate"></div>
+                  <div class="field"><label for="validUntil">Valid until <span class="opt">(optional)</span></label><input type="date" id="validUntil" name="validUntil"></div>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <fieldset>
+            <legend>Items</legend>
+            <div class="field" style="max-width:340px;margin-bottom:14px">
+              <label for="currency">Currency</label>
+              <select id="currency" name="currency"></select>
+            </div>
+            <div class="items" id="items"></div>
+            <button type="button" class="btn secondary" id="add-item">+ Add item</button>
+            <p class="err" id="items-err" aria-live="polite" style="margin-top:10px"></p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Discount, tax and terms</legend>
+            <div class="fields">
+              <div class="field">
+                <label for="discount">Discount (%) <span class="opt">(optional)</span></label>
+                <input type="text" id="discount" name="discount" inputmode="decimal" autocomplete="off" placeholder="e.g. 10" aria-describedby="discount-err">
+                <p class="err" id="discount-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="taxLabel">Tax name</label>
+                <input type="text" id="taxLabel" name="taxLabel" autocomplete="off" maxlength="24" placeholder="e.g. GST, VAT, Sales tax">
+              </div>
+              <div class="field">
+                <label for="taxRate">Tax rate (%) <span class="opt">(optional)</span></label>
+                <input type="text" id="taxRate" name="taxRate" inputmode="decimal" autocomplete="off" placeholder="e.g. 18" aria-describedby="tax-hint tax-err">
+                <p class="hint" id="tax-hint">Charged on the amount after the discount.</p>
+                <p class="err" id="tax-err" aria-live="polite"></p>
+              </div>
+              <div class="field wide">
+                <label for="notes">Notes and terms <span class="opt">(optional)</span></label>
+                <textarea id="notes" name="notes" rows="3" placeholder="e.g. 50% advance, balance on completion. Work starts within 7 days of acceptance. Materials as described above."></textarea>
+              </div>
+              <div class="field wide">
+                <label class="check-row"><input type="checkbox" id="showWords" name="showWords" checked> Show the total in words</label>
+                <label class="check-row"><input type="checkbox" id="showSigs" name="showSigs" checked> Add signature lines for you and for the client to accept</label>
+              </div>
+            </div>
+            <p class="form-total" id="form-total" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="actions">
+            <button type="button" class="btn primary" data-print>Print / Save as PDF</button>
+            <button type="reset" class="btn secondary">Clear the form</button>
+          </div>
+          <p class="hint">In the print dialog, choose "Save as PDF" as the destination to get a PDF file. Turning off headers and footers gives a cleaner page.</p>
+        </form>
+      </section>
+
+      <section aria-labelledby="preview-heading">
+        <div class="preview-head no-print">
+          <h2 id="preview-heading">2. Check the preview</h2>
+          <button type="button" class="btn primary" data-print>Print / Save as PDF</button>
+        </div>
+        <div class="paper-wrap">
+          <article id="doc" aria-label="Quotation preview">
+            <div class="q-head"><div><div class="q-biz-name"><span class="blank"> </span></div></div><div><div class="q-title">Quotation</div></div></div>
+            <p>Turn on JavaScript to see your details here, or print this page and fill it in by hand.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card app-promo no-print" aria-labelledby="app-heading">
+        <h2 id="app-heading">Quote on site with VeloQuote</h2>
+        <p>Make quotes on your phone: saved items, photos, client signature, PDF and WhatsApp. VeloQuote is a quote and estimate app for Android, made for contractors, tradespeople and small businesses who price jobs away from a desk.</p>
+        <ul class="features">
+          <li>Your business profile on every quote</li>
+          <li>A catalog of items and prices you use again and again</li>
+          <li>Photos and the client's signature on the quote</li>
+          <li>Tax and discount totals worked out for you</li>
+          <li>Share the PDF by WhatsApp, email or any app on your phone</li>
+          <li>No account needed: your quotes are stored only on your phone</li>
+        </ul>
+        <p class="small">Free to download, with ads. An optional Pro upgrade is available in the app.</p>
+        <div class="actions">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.mobilefactory.veloquote&amp;referrer=utm_source%3Dweb_tool%26utm_medium%3Dquotation_tool%26utm_campaign%3Dweb" target="_blank" rel="noopener">Get VeloQuote on Google Play</a>
+        </div>
+        <nav class="sub-links" aria-label="VeloQuote app links">
+          <a href="../veloquote.html">App page</a>
+          <a href="../veloquote-privacy.html">App privacy policy</a>
+          <a href="../veloquote-terms.html">Terms of use</a>
+        </nav>
+      </section>
+
+      <article class="card no-print" aria-labelledby="about-heading">
+        <h2 id="about-heading">What is a quotation?</h2>
+        <p>A quotation, or quote, is a document you give a potential client before any work starts. It says what you will supply or do, what each part costs, what the total is and how long the price stands. The client can compare it with other offers, ask for changes, or accept it, and both sides then have the same written price to refer to.</p>
+        <p>An estimate looks much the same but gives an expected cost rather than a fixed one, for example when the exact quantities or the state of a site are not known yet. Choose "Estimate" as the document title if your price may change, and say in the notes what could change it.</p>
+
+        <h2 id="format-heading" style="margin-top:28px">Quotation format: what to include</h2>
+        <ul>
+          <li><strong>Your business details</strong>: name, phone, email and address, plus a tax registration number if you have one.</li>
+          <li><strong>The client's name</strong> and, if useful, their address or the site address.</li>
+          <li><strong>A quotation number and date</strong>, so you and the client can refer to the right version.</li>
+          <li><strong>A "valid until" date</strong>, after which you may need to re-check prices.</li>
+          <li><strong>Line items</strong>: a clear description of each product, material or task, with the quantity and the unit price.</li>
+          <li><strong>Discount, tax and total</strong>, shown separately so the client can see how the total was reached.</li>
+          <li><strong>Terms</strong>: payment schedule, deposit, delivery or start date, what is not included.</li>
+          <li><strong>A signature line</strong> for the client to accept the quote.</li>
+        </ul>
+
+        <h2 id="invoice-heading" style="margin-top:28px">Quotation vs invoice</h2>
+        <p>A quotation is an offer made before the sale. An invoice is a request for payment made after the goods are delivered or the work is done. Once a client accepts your quotation, the invoice usually repeats the same items and prices, along with any changes you agreed. Invoices often have to show details set by law or by the tax rules where you work, such as a tax registration number or a numbering series, so use proper invoicing or accounting software for them. This page makes quotations and estimates only.</p>
+
+        <h2 id="totals-heading" style="margin-top:28px">How the totals are worked out</h2>
+        <ul>
+          <li>Line amount = quantity × unit price, rounded to the cent.</li>
+          <li>Subtotal = the sum of all line amounts.</li>
+          <li>Discount = the discount percentage of the subtotal.</li>
+          <li>Tax = the tax rate applied to the subtotal after the discount.</li>
+          <li>Total = subtotal − discount + tax.</li>
+        </ul>
+        <p>For example, two items of 1,500.00 and a 10% discount give a subtotal of 3,000.00, a discount of 300.00 and 2,700.00 after the discount. With 18% tax, the tax is 486.00 and the total 3,186.00.</p>
+      </article>
+
+      <section class="card faq no-print" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <h3>Is this quotation maker free?</h3>
+        <p>Yes. There is no charge, no sign-up and no watermark. You fill in the form, check the preview and print the quotation or save it as a PDF. The page runs in your browser: it does not upload or save what you type, sets no cookies and has no trackers.</p>
+        <h3>What is the difference between a quotation and an estimate?</h3>
+        <p>A quotation usually gives a fixed price for clearly described work or goods, for a set period. An estimate is an informed guess at the likely cost when the final amount may change, for example after you see the site or know the exact quantities. Many businesses use the words loosely, so say clearly on the document whether the price is fixed and what could change it.</p>
+        <h3>What is the difference between a quotation and an invoice?</h3>
+        <p>A quotation comes before the sale: it is an offer that tells the client what you will supply and at what price, and the client can accept it or not. An invoice comes after the work or the delivery and asks for payment. In many countries invoices must show specific details, such as a tax registration number. This page makes quotations and estimates, not invoices.</p>
+        <h3>What should a quotation include?</h3>
+        <p>Your business name and contact details, the client's name, a quotation number and date, how long the price stands, a clear description of each item or task with quantity and unit price, any discount, the tax and the total, and your payment and delivery terms. A line for the client to sign and date if they accept is also useful.</p>
+        <h3>How are the discount and the tax calculated?</h3>
+        <p>Each line is quantity times unit price, rounded to the cent. The lines are added up to the subtotal. The discount percentage is taken off the subtotal, and the tax percentage is then charged on the amount after the discount. The total is the amount after the discount plus the tax.</p>
+        <h3>Can I add GST, VAT or sales tax?</h3>
+        <p>Yes. Type the name of the tax, such as GST, VAT or sales tax, and its rate, and the page adds one tax line to the quotation. It does not know or check tax rates or rules, so confirm the right rate, and whether you need to be registered to charge it, with your accountant or tax office.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <p>&copy; 2026 ObAppStudio · <a href="../index.html">All apps</a> · <a href="../tools/">Free tools</a> · <a href="../privacy.html">Studio privacy policy</a> · <a href="mailto:oguzhanbilgidev@gmail.com">oguzhanbilgidev@gmail.com</a></p>
+    </footer>
+  </div>
+
+  <script>
+  /* MONEY-START: currency formatting and amount in words (no DOM; tested in Node) */
+  var Money = (function () {
+    'use strict';
+    var CURRENCIES = {
+      INR: { name: 'Indian Rupee', symbol: '₹', locale: 'en-IN', major: ['Rupee', 'Rupees'], minor: ['Paisa', 'Paise'], dec: 2, indian: true },
+      USD: { name: 'US Dollar', symbol: '$', locale: 'en-US', major: ['US Dollar', 'US Dollars'], minor: ['Cent', 'Cents'], dec: 2 },
+      GBP: { name: 'British Pound', symbol: '£', locale: 'en-GB', major: ['Pound Sterling', 'Pounds Sterling'], minor: ['Penny', 'Pence'], dec: 2 },
+      EUR: { name: 'Euro', symbol: '€', locale: 'en-IE', major: ['Euro', 'Euros'], minor: ['Cent', 'Cents'], dec: 2 },
+      PKR: { name: 'Pakistani Rupee', symbol: 'Rs', locale: 'en-PK', major: ['Pakistani Rupee', 'Pakistani Rupees'], minor: ['Paisa', 'Paisa'], dec: 2 },
+      BDT: { name: 'Bangladeshi Taka', symbol: '৳', locale: 'en-BD', major: ['Taka', 'Taka'], minor: ['Poisha', 'Poisha'], dec: 2 },
+      IDR: { name: 'Indonesian Rupiah', symbol: 'Rp', locale: 'en-ID', major: ['Rupiah', 'Rupiah'], minor: null, dec: 0 },
+      PHP: { name: 'Philippine Peso', symbol: '₱', locale: 'en-PH', major: ['Philippine Peso', 'Philippine Pesos'], minor: ['Centavo', 'Centavos'], dec: 2 },
+      NGN: { name: 'Nigerian Naira', symbol: '₦', locale: 'en-NG', major: ['Naira', 'Naira'], minor: ['Kobo', 'Kobo'], dec: 2 },
+      ZAR: { name: 'South African Rand', symbol: 'R', locale: 'en-ZA', major: ['Rand', 'Rand'], minor: ['Cent', 'Cents'], dec: 2 },
+      AUD: { name: 'Australian Dollar', symbol: 'A$', locale: 'en-AU', major: ['Australian Dollar', 'Australian Dollars'], minor: ['Cent', 'Cents'], dec: 2 },
+      CAD: { name: 'Canadian Dollar', symbol: 'C$', locale: 'en-CA', major: ['Canadian Dollar', 'Canadian Dollars'], minor: ['Cent', 'Cents'], dec: 2 },
+      MXN: { name: 'Mexican Peso', symbol: 'MX$', locale: 'en-US', major: ['Mexican Peso', 'Mexican Pesos'], minor: ['Centavo', 'Centavos'], dec: 2 },
+      AED: { name: 'UAE Dirham', symbol: 'AED', locale: 'en-AE', major: ['UAE Dirham', 'UAE Dirhams'], minor: ['Fils', 'Fils'], dec: 2 },
+      SGD: { name: 'Singapore Dollar', symbol: 'S$', locale: 'en-SG', major: ['Singapore Dollar', 'Singapore Dollars'], minor: ['Cent', 'Cents'], dec: 2 },
+      MYR: { name: 'Malaysian Ringgit', symbol: 'RM', locale: 'en-MY', major: ['Ringgit', 'Ringgit'], minor: ['Sen', 'Sen'], dec: 2 },
+      KES: { name: 'Kenyan Shilling', symbol: 'KSh', locale: 'en-KE', major: ['Kenyan Shilling', 'Kenyan Shillings'], minor: ['Cent', 'Cents'], dec: 2 },
+      LKR: { name: 'Sri Lankan Rupee', symbol: 'Rs', locale: 'en-LK', major: ['Sri Lankan Rupee', 'Sri Lankan Rupees'], minor: ['Cent', 'Cents'], dec: 2 },
+      NPR: { name: 'Nepalese Rupee', symbol: 'Rs', locale: 'en-NP', major: ['Nepalese Rupee', 'Nepalese Rupees'], minor: ['Paisa', 'Paisa'], dec: 2 },
+      NZD: { name: 'New Zealand Dollar', symbol: 'NZ$', locale: 'en-NZ', major: ['New Zealand Dollar', 'New Zealand Dollars'], minor: ['Cent', 'Cents'], dec: 2 }
+    };
+    var ORDER = ['INR', 'USD', 'GBP', 'EUR', 'PKR', 'BDT', 'IDR', 'PHP', 'NGN', 'ZAR', 'AUD', 'CAD', 'MXN', 'AED', 'SGD', 'MYR', 'KES', 'LKR', 'NPR', 'NZD'];
+    var MAX_AMOUNT = 1e12; // amounts must be below one trillion
+
+    var REGION = { IN: 'INR', US: 'USD', GB: 'GBP', UK: 'GBP', PK: 'PKR', BD: 'BDT', ID: 'IDR', PH: 'PHP', NG: 'NGN', ZA: 'ZAR', AU: 'AUD', CA: 'CAD', MX: 'MXN', AE: 'AED', SG: 'SGD', MY: 'MYR', KE: 'KES', LK: 'LKR', NP: 'NPR', NZ: 'NZD' };
+    var EURO = ' AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK ';
+    var LANG = { hi: 'INR', mr: 'INR', ta: 'INR', te: 'INR', kn: 'INR', ml: 'INR', gu: 'INR', pa: 'INR', or: 'INR', as: 'INR', ur: 'PKR', bn: 'BDT', id: 'IDR', ms: 'MYR', fil: 'PHP', tl: 'PHP', ne: 'NPR', si: 'LKR' };
+
+    // Pick a currency from the browser languages, e.g. ["en-IN"] -> "INR".
+    function guessCurrency(languages, fallback) {
+      var list = languages || [];
+      for (var i = 0; i < list.length; i++) {
+        var m = /^([a-z]{2,3})(?:[-_][a-z]{4})?(?:[-_]([a-z]{2}))?\b/i.exec(String(list[i] || ''));
+        if (!m) continue;
+        var region = m[2] ? m[2].toUpperCase() : '';
+        if (region && REGION[region]) return REGION[region];
+        if (region && EURO.indexOf(' ' + region + ' ') !== -1) return 'EUR';
+        var lang = m[1].toLowerCase();
+        if (!region && LANG[lang]) return LANG[lang];
+      }
+      return fallback;
+    }
+
+    // Accepts "12,500", "1,25,000", "1,234.56", "1.234,56", "₹ 12500", "Rs.12,500". Returns NaN if unreadable.
+    function parseAmount(raw) {
+      var s = String(raw === null || raw === undefined ? '' : raw);
+      s = s.replace(/[A-Za-z]+\.?/g, '').replace(/[^\d.,\-]/g, '');
+      if (!s) return NaN;
+      if (s.lastIndexOf('-') > 0) return NaN;
+      var lastDot = s.lastIndexOf('.'), lastComma = s.lastIndexOf(',');
+      if (lastDot > -1 && lastComma > -1) {
+        s = lastComma > lastDot ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+      } else if (lastComma > -1) {
+        var tail = s.slice(lastComma + 1);
+        var commas = s.split(',').length - 1;
+        s = (commas === 1 && tail.length > 0 && tail.length <= 2) ? s.replace(',', '.') : s.replace(/,/g, '');
+      } else if (s.split('.').length > 2) {
+        s = s.replace(/\./g, '');
+      }
+      if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+      return parseFloat(s);
+    }
+
+    // Round to whole minor units (paise, cents) without binary floating-point surprises: 1.005 -> 101.
+    function toMinor(value, dec) {
+      var scaled = value * Math.pow(10, dec);
+      return Math.round(parseFloat(scaled.toPrecision(15)));
+    }
+    function roundHalf(value) { return Math.round(parseFloat(value.toPrecision(15))); }
+
+    var ONES = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+      'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+    var TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+    function under100(n) { return n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : ''); }
+    function under1000(n) {
+      var out = [], h = Math.floor(n / 100), r = n % 100;
+      if (h) out.push(ONES[h] + ' Hundred');
+      if (r) out.push(under100(r));
+      return out.join(' ');
+    }
+    // Short scale: thousand, million, billion, trillion.
+    function intlWords(n) {
+      n = Math.floor(n);
+      if (n === 0) return 'Zero';
+      var scales = [[1e12, 'Trillion'], [1e9, 'Billion'], [1e6, 'Million'], [1e3, 'Thousand']];
+      var out = [];
+      for (var i = 0; i < scales.length; i++) {
+        var q = Math.floor(n / scales[i][0]);
+        if (q) { out.push((q >= 1000 ? intlWords(q) : under1000(q)) + ' ' + scales[i][1]); n -= q * scales[i][0]; }
+      }
+      if (n) out.push(under1000(n));
+      return out.join(' ');
+    }
+    // Indian system: thousand, lakh (1,00,000), crore (1,00,00,000).
+    function indianWords(n) {
+      n = Math.floor(n);
+      if (n === 0) return 'Zero';
+      var out = [];
+      var crore = Math.floor(n / 1e7); n -= crore * 1e7;
+      var lakh = Math.floor(n / 1e5); n -= lakh * 1e5;
+      var thousand = Math.floor(n / 1e3); n -= thousand * 1e3;
+      if (crore) out.push(indianWords(crore) + ' Crore');
+      if (lakh) out.push(under100(lakh) + ' Lakh');
+      if (thousand) out.push(under100(thousand) + ' Thousand');
+      if (n) out.push(under1000(n));
+      return out.join(' ');
+    }
+
+    function amountInWords(amount, code) {
+      var c = CURRENCIES[code] || CURRENCIES.USD;
+      if (typeof amount !== 'number' || !isFinite(amount) || amount < 0 || amount >= MAX_AMOUNT) return '';
+      var f = Math.pow(10, c.dec);
+      var total = toMinor(amount, c.dec);
+      var major = Math.floor(total / f), minor = total - major * f;
+      var words = c.indian ? indianWords : intlWords;
+      var minorText = minor && c.minor ? words(minor) + ' ' + (minor === 1 ? c.minor[0] : c.minor[1]) : '';
+      if (c.indian) {
+        if (!major && minorText) return minorText + ' Only';
+        return 'Rupees ' + words(major) + (minorText ? ' and ' + minorText : '') + ' Only';
+      }
+      var parts = [];
+      if (major || !minorText) parts.push(words(major) + ' ' + (major === 1 ? c.major[0] : c.major[1]));
+      if (minorText) parts.push(minorText);
+      return parts.join(' and ') + ' Only';
+    }
+
+    var formatters = {};
+    function format(amount, code) {
+      var c = CURRENCIES[code] || CURRENCIES.USD;
+      var value = toMinor(amount, c.dec) / Math.pow(10, c.dec);
+      if (!(code in formatters)) {
+        try {
+          formatters[code] = new Intl.NumberFormat(c.locale, { style: 'currency', currency: code, minimumFractionDigits: c.dec, maximumFractionDigits: c.dec });
+        } catch (e) {
+          formatters[code] = null;
+        }
+      }
+      return formatters[code] ? formatters[code].format(value) : code + ' ' + value.toFixed(c.dec);
+    }
+
+    return {
+      CURRENCIES: CURRENCIES, ORDER: ORDER, MAX_AMOUNT: MAX_AMOUNT,
+      guessCurrency: guessCurrency, parseAmount: parseAmount, toMinor: toMinor, roundHalf: roundHalf,
+      intlWords: intlWords, indianWords: indianWords, amountInWords: amountInWords, format: format
+    };
+  })();
+  /* MONEY-END */
+
+  /* QUOTE-START: quotation totals in whole minor units (no DOM; tested in Node) */
+  var Quote = (function () {
+    'use strict';
+    function clampPct(p) { return typeof p === 'number' && isFinite(p) ? Math.min(100, Math.max(0, p)) : 0; }
+    // items: [{ qty, price }]; percentages 0-100; dec = decimals of the currency.
+    function calc(items, discountPct, taxPct, dec) {
+      var f = Math.pow(10, dec), sub = 0, lines = [];
+      for (var i = 0; i < items.length; i++) {
+        var q = items[i].qty, p = items[i].price;
+        q = typeof q === 'number' && isFinite(q) && q > 0 ? q : 0;
+        p = typeof p === 'number' && isFinite(p) && p > 0 ? p : 0;
+        var line = Money.toMinor(q * p, dec);
+        lines.push(line / f);
+        sub += line;
+      }
+      var d = clampPct(discountPct), t = clampPct(taxPct);
+      var discount = Money.roundHalf(sub * d / 100);
+      var taxable = sub - discount;
+      var tax = Money.roundHalf(taxable * t / 100);
+      var total = taxable + tax;
+      return { lines: lines, subtotal: sub / f, discount: discount / f, taxable: taxable / f, tax: tax / f, total: total / f, discountPct: d, taxPct: t };
+    }
+    return { calc: calc };
+  })();
+  /* QUOTE-END */
+
+  (function () {
+    'use strict';
+    var form = document.getElementById('q-form');
+    var doc = document.getElementById('doc');
+    var itemsBox = document.getElementById('items');
+    if (!form || !doc || !itemsBox || !window.Intl) return;
+
+    var MAX_ITEMS = 60;
+    var TAX_LABELS = { INR: 'GST', AUD: 'GST', NZD: 'GST', SGD: 'GST', MYR: 'SST', CAD: 'GST/HST', USD: 'Sales tax', PKR: 'Sales tax', MXN: 'IVA' };
+
+    // ---------- Safe DOM helpers: user text only ever goes in via text nodes. ----------
+    function el(tag, className, children) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      add(node, children);
+      return node;
+    }
+    function add(node, child) {
+      if (child === null || child === undefined || child === false) return;
+      if (Array.isArray(child)) { for (var i = 0; i < child.length; i++) add(node, child[i]); return; }
+      if (typeof child === 'string' || typeof child === 'number') { node.appendChild(document.createTextNode(String(child))); return; }
+      node.appendChild(child);
+    }
+    function blank(size) { return el('span', 'blank' + (size ? ' ' + size : ''), ' '); }
+    function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+    function multilineNodes(value) {
+      var parts = value.split('\n'), out = [];
+      for (var i = 0; i < parts.length; i++) { if (i > 0) out.push(document.createElement('br')); out.push(parts[i]); }
+      return out;
+    }
+    function field(name) { return form.elements.namedItem(name); }
+    function text(name) {
+      var f = field(name);
+      return f && typeof f.value === 'string' ? f.value.replace(/\s+/g, ' ').trim() : '';
+    }
+    function multiline(name) {
+      var f = field(name);
+      return f && typeof f.value === 'string' ? f.value.replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').trim() : '';
+    }
+    function checked(name) { var f = field(name); return !!(f && f.checked); }
+    function setError(id, input, message) {
+      document.getElementById(id).textContent = message;
+      if (input) { if (message) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+    }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function dateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+    function parseDateKey(key) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key || '');
+      if (!m) return null;
+      var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    // ---------- Currency and defaults ----------
+    var currencySelect = field('currency');
+    for (var c = 0; c < Money.ORDER.length; c++) {
+      var code = Money.ORDER[c], info = Money.CURRENCIES[code];
+      var opt = document.createElement('option');
+      opt.value = code;
+      opt.textContent = code + ' – ' + info.name + ' (' + info.symbol + ')';
+      currencySelect.appendChild(opt);
+    }
+    var browserLangs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    var defaultCurrency = Money.guessCurrency(browserLangs, 'USD');
+    currencySelect.value = defaultCurrency;
+    currencySelect.options[currencySelect.selectedIndex].defaultSelected = true;
+
+    var taxLabelInput = field('taxLabel');
+    var taxLabelTouched = false;
+    function defaultTaxLabel(cur) { return TAX_LABELS[cur] || 'VAT'; }
+    taxLabelInput.value = taxLabelInput.defaultValue = defaultTaxLabel(defaultCurrency);
+
+    var today = new Date();
+    var dateInput = field('quoteDate'), validInput = field('validUntil');
+    dateInput.value = dateInput.defaultValue = dateKey(today);
+    validInput.value = validInput.defaultValue = dateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30));
+
+    // ---------- Line item rows ----------
+    var rowSeq = 0;
+    function makeRow(values) {
+      rowSeq++;
+      var id = 'it' + rowSeq;
+      var row = el('div', 'item-row');
+      row.setAttribute('role', 'group');
+      function input(cls, labelText, name, attrs) {
+        var wrap = el('div', 'field ' + cls);
+        var lab = el('label', null, labelText);
+        lab.htmlFor = id + '-' + name;
+        var inp = document.createElement('input');
+        inp.type = 'text';
+        inp.id = id + '-' + name;
+        inp.setAttribute('data-k', name);
+        inp.autocomplete = 'off';
+        for (var a in attrs) if (Object.prototype.hasOwnProperty.call(attrs, a)) inp.setAttribute(a, attrs[a]);
+        inp.value = values && values[name] !== undefined ? values[name] : '';
+        wrap.appendChild(lab); wrap.appendChild(inp);
+        return wrap;
+      }
+      row.appendChild(input('f-desc', 'Description', 'desc', { placeholder: 'e.g. Wall painting, 2 coats', maxlength: '300' }));
+      row.appendChild(input('f-qty', 'Qty', 'qty', { inputmode: 'decimal' }));
+      row.appendChild(input('f-price', 'Unit price', 'price', { inputmode: 'decimal', placeholder: '0.00' }));
+      var outWrap = el('div', 'field f-amount', [el('span', 'label', 'Amount')]);
+      var out = document.createElement('output');
+      out.setAttribute('data-k', 'amount');
+      outWrap.appendChild(out);
+      row.appendChild(outWrap);
+      var remove = el('button', 'btn-remove', 'Remove');
+      remove.type = 'button';
+      remove.setAttribute('data-remove', '');
+      row.appendChild(remove);
+      return row;
+    }
+    function rows() { return itemsBox.querySelectorAll('.item-row'); }
+    function relabelRows() {
+      var list = rows();
+      for (var i = 0; i < list.length; i++) {
+        list[i].setAttribute('aria-label', 'Item ' + (i + 1));
+        list[i].querySelector('[data-remove]').setAttribute('aria-label', 'Remove item ' + (i + 1));
+      }
+      document.getElementById('add-item').disabled = list.length >= MAX_ITEMS;
+    }
+    function resetRows() {
+      clear(itemsBox);
+      itemsBox.appendChild(makeRow({ qty: '1' }));
+      itemsBox.appendChild(makeRow({ qty: '1' }));
+      relabelRows();
+    }
+    document.getElementById('add-item').addEventListener('click', function () {
+      if (rows().length >= MAX_ITEMS) return;
+      var row = makeRow({ qty: '1' });
+      itemsBox.appendChild(row);
+      relabelRows();
+      row.querySelector('input').focus();
+      update();
+    });
+    itemsBox.addEventListener('click', function (event) {
+      var btn = event.target && event.target.closest ? event.target.closest('[data-remove]') : null;
+      if (!btn) return;
+      var row = btn.closest('.item-row');
+      var next = row.nextElementSibling || row.previousElementSibling;
+      row.parentNode.removeChild(row);
+      relabelRows();
+      if (next) next.querySelector('input').focus(); else document.getElementById('add-item').focus();
+      update();
+    });
+
+    // ---------- Read the form ----------
+    function readPct(name, errId) {
+      var raw = text(name);
+      var n = raw === '' ? 0 : Money.parseAmount(raw.replace('%', ''));
+      var bad = raw !== '' && !(n >= 0 && n <= 100);
+      setError(errId, field(name), bad ? 'Enter a percentage from 0 to 100.' : '');
+      return bad ? 0 : n;
+    }
+    function readState() {
+      var currency = Money.CURRENCIES[text('currency')] ? text('currency') : 'USD';
+      var dec = Money.CURRENCIES[currency].dec;
+      var list = rows(), items = [], bad = 0;
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i];
+        var descInput = r.querySelector('[data-k="desc"]'), qtyInput = r.querySelector('[data-k="qty"]'), priceInput = r.querySelector('[data-k="price"]');
+        var desc = descInput.value.replace(/\s+/g, ' ').trim();
+        var qtyRaw = qtyInput.value.trim(), priceRaw = priceInput.value.trim();
+        var qty = qtyRaw === '' ? 0 : Money.parseAmount(qtyRaw);
+        var price = priceRaw === '' ? 0 : Money.parseAmount(priceRaw);
+        var qtyBad = qtyRaw !== '' && !(qty >= 0 && qty < 1e9);
+        var priceBad = priceRaw !== '' && !(price >= 0 && price < Money.MAX_AMOUNT);
+        if (qtyBad) qtyInput.setAttribute('aria-invalid', 'true'); else qtyInput.removeAttribute('aria-invalid');
+        if (priceBad) priceInput.setAttribute('aria-invalid', 'true'); else priceInput.removeAttribute('aria-invalid');
+        if (qtyBad || priceBad) bad++;
+        if (qtyBad) qty = 0;
+        if (priceBad) price = 0;
+        price = Money.toMinor(price, dec) / Math.pow(10, dec);
+        items.push({ row: r, desc: desc, qty: qty, price: price, empty: !desc && priceRaw === '' });
+      }
+      setError('items-err', null, bad ? 'Some quantities or prices could not be read. Use numbers such as 2, 1.5 or 1,250.00.' : '');
+      var used = items.filter(function (it) { return !it.empty; });
+      var totals = Quote.calc(used, readPct('discount', 'discount-err'), readPct('taxRate', 'tax-err'), dec);
+      if (totals.total >= Money.MAX_AMOUNT) setError('items-err', null, 'The total is too large for this page.');
+      var docType = text('docType') || 'Quotation';
+      return {
+        currency: currency, items: items, used: used, totals: totals, docType: docType,
+        biz: { name: text('bizName'), phone: text('bizPhone'), email: text('bizEmail'), address: multiline('bizAddress'), taxId: text('bizTaxId') },
+        client: { name: text('clientName'), details: multiline('clientDetails') },
+        quoteNo: text('quoteNo'), date: parseDateKey(text('quoteDate')), validUntil: parseDateKey(text('validUntil')),
+        taxLabel: text('taxLabel') || 'Tax', notes: multiline('notes'),
+        showWords: checked('showWords'), showSigs: checked('showSigs')
+      };
+    }
+
+    // ---------- Build the document ----------
+    var dateFormatters = {}, qtyFormatters = {};
+    function formatDate(d, locale) {
+      if (!d) return '';
+      if (!dateFormatters[locale]) {
+        try { dateFormatters[locale] = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }); }
+        catch (e) { dateFormatters[locale] = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+      }
+      return dateFormatters[locale].format(d);
+    }
+    function formatQty(n, locale) {
+      if (!qtyFormatters[locale]) {
+        try { qtyFormatters[locale] = new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }); }
+        catch (e) { qtyFormatters[locale] = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 }); }
+      }
+      return qtyFormatters[locale].format(n);
+    }
+    function pctText(p) { return String(Math.round(p * 1000) / 1000); }
+
+    function render() {
+      var s = readState();
+      var cur = s.currency, locale = Money.CURRENCIES[cur].locale, t = s.totals;
+      function money(v) { return Money.format(v, cur); }
+
+      // Live amounts in the form rows.
+      var lineIndex = 0;
+      for (var i = 0; i < s.items.length; i++) {
+        var out = s.items[i].row.querySelector('[data-k="amount"]');
+        out.textContent = s.items[i].empty ? '' : money(t.lines[lineIndex++]);
+      }
+      var formTotal = document.getElementById('form-total');
+      clear(formTotal);
+      add(formTotal, ['Total: ', el('strong', null, money(t.total))]);
+
+      var numberLabel = s.docType === 'Estimate' ? 'Estimate no.' : (s.docType === 'Price Quote' ? 'Quote no.' : 'Quotation no.');
+      document.getElementById('quoteNo-label').textContent = s.docType === 'Estimate' ? 'Estimate number' : (s.docType === 'Price Quote' ? 'Quote number' : 'Quotation number');
+
+      var bizLines = [];
+      if (s.biz.address) bizLines.push(el('div', null, multilineNodes(s.biz.address)));
+      var contact = [s.biz.phone, s.biz.email].filter(Boolean).join(' · ');
+      if (contact) bizLines.push(el('div', null, contact));
+      if (s.biz.taxId) bizLines.push(el('div', null, 'Tax reg. no.: ' + s.biz.taxId));
+
+      var metaBody = el('tbody');
+      function metaRow(label, value) { metaBody.appendChild(el('tr', null, [el('th', null, label), el('td', null, value)])); }
+      metaRow(numberLabel, s.quoteNo || blank('short'));
+      metaRow('Date', s.date ? formatDate(s.date, locale) : blank('short'));
+      if (s.validUntil) metaRow('Valid until', formatDate(s.validUntil, locale));
+
+      var head = el('div', 'q-head', [
+        el('div', null, [el('div', 'q-biz-name', s.biz.name || blank()), el('div', 'q-biz', bizLines)]),
+        el('div', null, [el('div', 'q-title', s.docType), el('table', 'q-meta', metaBody)])
+      ]);
+
+      var client = el('div', 'q-client', [
+        el('div', 'q-label', 'Prepared for'),
+        el('div', 'q-client-name', s.client.name || blank()),
+        s.client.details ? el('div', 'q-biz', multilineNodes(s.client.details)) : null
+      ]);
+
+      var thead = el('thead', null, el('tr', null, [
+        el('th', 'idx', '#'), el('th', null, 'Description'), el('th', 'num', 'Qty'), el('th', 'num', 'Unit price'), el('th', 'num', 'Amount')
+      ]));
+      var tbody = el('tbody');
+      if (s.used.length) {
+        for (var k = 0; k < s.used.length; k++) {
+          var it = s.used[k];
+          tbody.appendChild(el('tr', null, [
+            el('td', 'idx', String(k + 1)),
+            el('td', null, it.desc || el('span', 'q-muted', '—')),
+            el('td', 'num', formatQty(it.qty, locale)),
+            el('td', 'num', money(it.price)),
+            el('td', 'num', money(t.lines[k]))
+          ]));
+        }
+      } else {
+        for (var e = 0; e < 3; e++) {
+          tbody.appendChild(el('tr', null, [el('td', 'idx', String(e + 1)), el('td', null, ' '), el('td', 'num', ' '), el('td', 'num', ' '), el('td', 'num', ' ')]));
+        }
+      }
+      var table = el('table', 'q-items', [thead, tbody]);
+
+      var totBody = el('tbody');
+      function totRow(label, value, cls) { var tr = el('tr', cls || null, [el('th', null, label), el('td', null, value)]); totBody.appendChild(tr); }
+      totRow('Subtotal', money(t.subtotal));
+      if (t.discountPct > 0) totRow('Discount (' + pctText(t.discountPct) + '%)', '−' + money(t.discount));
+      if (t.discountPct > 0 && t.taxPct > 0) totRow('Amount after discount', money(t.taxable));
+      if (t.taxPct > 0) totRow(s.taxLabel + ' (' + pctText(t.taxPct) + '%)', money(t.tax));
+      totRow('Total', money(t.total), 'grand');
+      var totals = el('div', 'q-totals', el('table', null, totBody));
+
+      var words = s.showWords && t.total > 0 ? el('p', 'q-words', [el('strong', null, 'Amount in words: '), Money.amountInWords(t.total, cur)]) : null;
+      var notes = s.notes ? el('div', 'q-notes', [el('div', 'q-label', 'Notes and terms'), el('p', null, multilineNodes(s.notes))]) : null;
+
+      var sigs = null;
+      if (s.showSigs) {
+        sigs = el('div', 'q-sigs', [
+          el('div', null, [el('div', 'q-sig-line'), el('div', 'q-sig-label', 'For ' + (s.biz.name || 'the business')), el('div', 'q-sig-meta', ['Date: ', blank('short')])]),
+          el('div', null, [el('div', 'q-sig-line'), el('div', 'q-sig-label', 'Accepted by the client'), el('div', 'q-sig-meta', ['Name: ', s.client.name || blank(), document.createElement('br'), 'Date: ', blank('short')])])
+        ]);
+      }
+
+      clear(doc);
+      add(doc, [head, client, table, totals, words, notes, sigs,
+        el('div', 'q-credit', 'Prepared with the free quotation maker at oguzhanbilgi.github.io/obappstudio-legal/quotation-maker/')]);
+      return s;
+    }
+
+    function update() { render(); }
+
+    form.addEventListener('input', function (event) {
+      if (event.target === taxLabelInput) taxLabelTouched = true;
+      update();
+    });
+    form.addEventListener('change', function (event) {
+      if (event.target === currencySelect && !taxLabelTouched) taxLabelInput.value = defaultTaxLabel(currencySelect.value);
+      update();
+    });
+    form.addEventListener('submit', function (event) { event.preventDefault(); });
+    form.addEventListener('reset', function (event) {
+      if (!window.confirm('Clear all fields?')) { event.preventDefault(); return; }
+      taxLabelTouched = false;
+      setTimeout(function () { resetRows(); update(); }, 0);
+    });
+
+    var printButtons = document.querySelectorAll('[data-print]');
+    for (var b = 0; b < printButtons.length; b++) {
+      printButtons[b].addEventListener('click', function () { window.print(); });
+    }
+
+    // A meaningful file name when the browser saves the print as PDF.
+    var pageTitle = document.title;
+    window.addEventListener('beforeprint', function () {
+      var s = render();
+      document.title = [s.docType, s.quoteNo, s.client.name].filter(Boolean).join(' - ');
+    });
+    window.addEventListener('afterprint', function () { document.title = pageTitle; });
+
+    resetRows();
+    update();
+  })();
+  </script>
+</body>
+</html>

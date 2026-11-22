@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://oguzhanbilgi.github.io/obappstudio-legal/</loc></url>
-  <url><loc>https://oguzhanbilgi.github.io/obappstudio-legal/tools/</loc></url>
+  <url><loc>https://oguzhanbilgi.github.io/obappstudio-legal/tools/</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://oguzhanbilgi.github.io/obappstudio-legal/rent-receipt-generator/</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://oguzhanbilgi.github.io/obappstudio-legal/quotation-maker/</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://oguzhanbilgi.github.io/obappstudio-legal/bill-of-sale/</loc></url>
   <url><loc>https://oguzhanbilgi.github.io/obappstudio-legal/mesai-hesaplama/</loc></url>
   <url><loc>https://oguzhanbilgi.github.io/obappstudio-legal/kira-artis-hesaplama/</loc></url>
