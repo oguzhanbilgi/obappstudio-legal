@@ -1,4 +1,9 @@
 {
-  "tunables": {},
+  "tunables": {
+    "promos": [
+      { "id": "bf26-x2", "kind": "coins", "value": 2, "start": "2026-11-27T00:00:00Z", "end": "2026-11-30T23:59:00Z" },
+      { "id": "bf26-packs", "kind": "packs", "value": 50, "start": "2026-11-27T00:00:00Z", "end": "2026-11-30T23:59:00Z" }
+    ]
+  },
   "experiments": []
 }
