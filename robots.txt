@@ -2,6 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://oguzhanbilgi.github.io/obappstudio-legal/sitemap.xml
-
-# test builds sent to game portals: not for search engines
-Disallow: /play/
