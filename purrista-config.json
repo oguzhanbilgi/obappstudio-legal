@@ -1,6 +1,16 @@
 {
   "tunables": {
-    "review": { "minLevel": 6, "cooldownDays": 30 }
+    "review": {
+      "minLevel": 6,
+      "cooldownDays": 30
+    },
+    "ads": {
+      "interstitialStartLevel": 15,
+      "interstitialStartMinutes": 15
+    },
+    "streak": {
+      "unlockLevel": 6
+    }
   },
   "experiments": []
 }
