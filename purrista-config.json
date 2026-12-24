@@ -5,8 +5,8 @@
       "cooldownDays": 30
     },
     "ads": {
-      "interstitialStartLevel": 15,
-      "interstitialStartMinutes": 15
+      "interstitialStartLevel": 10,
+      "interstitialStartMinutes": 10
     },
     "streak": {
       "unlockLevel": 6
